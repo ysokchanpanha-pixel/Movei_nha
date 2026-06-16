@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Naga Flix</title>
+    <link rel="icon" type="images/x-icon" href="./img/image.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="mainNav" class="nf-nav sticky top-0 z-50">
+    <div class="nf-nav-inner">
+
+        <div class="nf-logo" onclick="location.href='index.html'">
+            <img src="./img/image.png" alt="Logo" class="nf-logo-img">
+            <div class="nf-logo-text">
+                <div>
+                    <span class="nf-logo-naga">Naga</span><span class="nf-logo-flix">Flix</span>
+                </div>
+                <span class="nf-logo-sub">Stream · Discover</span>
+            </div>
+        </div>
+
+        <div class="nf-nav-links">
+            <a href="index.html" class="nf-nav-link">Home</a>
+            <a href="about.html" class="nf-nav-link">About</a>
+            <a href="index.html#trailers" class="nf-nav-link">Movies</a>
+            <a href="contact.html" class="nf-nav-link active">Contact</a>
+        </div>
+
+        <div class="nf-nav-right">
+            <button id="themeBtn" onclick="toggleTheme()" class="nf-theme-btn">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+                <span id="themeLabel">Day</span>
+            </button>
+            <div id="navPlanBadge" class="hidden"></div>
+            <div id="navAuthSection">
+                <button onclick="openAuthModal()" class="nf-signin-btn">Sign In</button>
+            </div>
+            <button onclick="toggleMobileMenu()" class="nf-hamburger" aria-label="Toggle menu">
+                <i id="menuIcon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden nf-mobile-menu">
+        <div class="nf-mobile-inner">
+            <a href="index.html" class="nf-mobile-link">Home</a>
+            <a href="about.html" class="nf-mobile-link">About</a>
+            <a href="index.html#trailers" class="nf-mobile-link">Movies</a>
+            <a href="contact.html" class="nf-mobile-link">Contact</a>
+            <button onclick="toggleTheme()" class="nf-theme-btn" style="width:100%;justify-content:center;">
+                <i id="themeIconMobile" class="fa-solid fa-moon"></i>
+                <span id="themeLabelMobile">Switch to Day Mode</span>
+            </button>
+            <div id="mobileNavAuthSection">
+                <button onclick="openAuthModal(); toggleMobileMenu()" class="nf-signin-btn"
+                    style="width:100%;justify-content:center;">Sign In</button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ═══════════════ AUTH MODAL ═══════════════ -->
+<div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAuthModal()"></div>
+    <div class="relative modal-box rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl">
+        <button onclick="closeAuthModal()" class="absolute top-4 right-4 modal-close transition text-lg">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex border-b modal-tab-border mb-6 text-center text-sm font-semibold">
+            <button id="loginTabBtn" onclick="switchTab('login')"
+                class="flex-1 pb-3 text-amber-400 border-b-2 border-amber-400 transition">Log In</button>
+            <button id="signupTabBtn" onclick="switchTab('signup')"
+                class="flex-1 pb-3 modal-tab-inactive transition">Sign Up</button>
+        </div>
+        <form id="loginForm" onsubmit="handleAuthSubmit(event,'login')" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Email Address</label>
+                <input type="email" required placeholder="name@example.com"
+                    class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Password</label>
+                <input type="password" required placeholder="••••••••"
+                    class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+            </div>
+            <button type="submit"
+                class="w-full bg-amber-400 text-black py-3 rounded-xl font-bold hover:bg-amber-300 transition mt-2">
+                Sign In to Account
+            </button>
+        </form>
+        <form id="signupForm" onsubmit="handleAuthSubmit(event,'signup')" class="hidden space-y-4">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Full Name</label>
+                <input type="text" required placeholder="John Doe"
+                    class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Email Address</label>
+                <input type="email" required placeholder="name@example.com"
+                    class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Create Password</label>
+                <input type="password" required placeholder="Minimum 6 characters"
+                    class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+            </div>
+            <button type="submit"
+                class="w-full bg-amber-400 text-black py-3 rounded-xl font-bold hover:bg-amber-300 transition mt-2">
+                Create Free Account
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+<main class="ct-container">
+
+    <!-- Hero banner -->
+    <div class="ct-hero">
+        <div class="ct-hero-overlay"></div>
+        <div class="ct-hero-content">
+            <span class="ct-tag">Get In Touch</span>
+            <h1 class="ct-hero-title">Contact <span style="color:#facc15">Us</span></h1>
+            <p class="ct-hero-sub">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+        </div>
+    </div>
+
+    <!-- Info cards row -->
+    <div class="ct-info-row">
+
+        <div class="ct-info-card">
+            <div class="ct-info-icon">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="ct-info-label">Our Location</div>
+            <div class="ct-info-value">Phnom Penh, Cambodia</div>
+        </div>
+
+        <div class="ct-info-card">
+            <div class="ct-info-icon">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="ct-info-label">Email Us</div>
+            <div class="ct-info-value">support@nagaflix.com</div>
+        </div>
+
+        <div class="ct-info-card">
+            <div class="ct-info-icon">
+                <i class="fa-solid fa-phone"></i>
+            </div>
+            <div class="ct-info-label">Call Us</div>
+            <div class="ct-info-value">+855 12 345 678</div>
+        </div>
+
+        <div class="ct-info-card">
+            <div class="ct-info-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+            <div class="ct-info-label">Working Hours</div>
+            <div class="ct-info-value">Mon–Fri, 8AM–6PM</div>
+        </div>
+
+    </div>
+
+    <!-- Main content: form + map/social -->
+    <div class="ct-main-grid">
+
+        <!-- Contact form -->
+        <div class="ct-form-card">
+            <h2 class="ct-form-title">Send a Message</h2>
+            <p class="ct-form-sub">Fill in the form below and our team will get back to you within 24 hours.</p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="ct-form">
+
+                <div class="ct-form-row">
+                    <div class="ct-field">
+                        <label class="ct-label">Full Name</label>
+                        <div class="ct-input-wrap">
+                            <i class="fa-regular fa-user ct-input-icon"></i>
+                            <input type="text" required placeholder="Your name"
+                                class="ct-input" id="ctName">
+                        </div>
+                    </div>
+                    <div class="ct-field">
+                        <label class="ct-label">Email Address</label>
+                        <div class="ct-input-wrap">
+                            <i class="fa-regular fa-envelope ct-input-icon"></i>
+                            <input type="email" required placeholder="your@email.com"
+                                class="ct-input" id="ctEmail">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ct-field">
+                    <label class="ct-label">Subject</label>
+                    <div class="ct-input-wrap">
+                        <i class="fa-regular fa-pen-to-square ct-input-icon"></i>
+                        <input type="text" required placeholder="What's this about?"
+                            class="ct-input" id="ctSubject">
+                    </div>
+                </div>
+
+                <div class="ct-field">
+                    <label class="ct-label">Topic</label>
+                    <div class="ct-select-wrap">
+                        <i class="fa-solid fa-chevron-down ct-select-icon"></i>
+                        <select class="ct-input ct-select" id="ctTopic">
+                            <option value="" disabled selected>Select a topic</option>
+                            <option>General Inquiry</option>
+                            <option>Subscription / Billing</option>
+                            <option>Technical Support</option>
+                            <option>Content Request</option>
+                            <option>Partnership</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="ct-field">
+                    <label class="ct-label">Message</label>
+                    <textarea required placeholder="Write your message here..."
+                        class="ct-input ct-textarea" id="ctMessage" rows="5"></textarea>
+                </div>
+
+                <button type="submit" class="ct-submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    Send Message
+                </button>
+
+            </form>
+        </div>
+
+        <!-- Right column: social + FAQ -->
+        <div class="ct-side">
+
+            <!-- Social links -->
+            <div class="ct-side-card">
+                <h3 class="ct-side-title">Follow Us</h3>
+                <p class="ct-side-sub">Stay updated on new releases and platform news.</p>
+                <div class="ct-social-list">
+                    <a href="#" class="ct-social-item">
+                        <div class="ct-social-icon" style="background:rgba(59,89,152,0.15);border-color:rgba(59,89,152,0.3);color:#5b8dee;">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div>
+                            <div class="ct-social-name">Facebook</div>
+                            <div class="ct-social-handle">@NagaFlix</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ct-social-arrow"></i>
+                    </a>
+                    <a href="#" class="ct-social-item">
+                        <div class="ct-social-icon" style="background:rgba(29,161,242,0.12);border-color:rgba(29,161,242,0.3);color:#1da1f2;">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div>
+                            <div class="ct-social-name">Twitter / X</div>
+                            <div class="ct-social-handle">@NagaFlix</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ct-social-arrow"></i>
+                    </a>
+                    <a href="#" class="ct-social-item">
+                        <div class="ct-social-icon" style="background:rgba(225,48,108,0.12);border-color:rgba(225,48,108,0.3);color:#e1306c;">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div>
+                            <div class="ct-social-name">Instagram</div>
+                            <div class="ct-social-handle">@NagaFlix</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ct-social-arrow"></i>
+                    </a>
+                    <a href="#" class="ct-social-item">
+                        <div class="ct-social-icon" style="background:rgba(255,0,0,0.1);border-color:rgba(255,0,0,0.25);color:#ff4444;">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+                        <div>
+                            <div class="ct-social-name">YouTube</div>
+                            <div class="ct-social-handle">Naga Flix Official</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ct-social-arrow"></i>
+                    </a>
+                    <a href="#" class="ct-social-item">
+                        <div class="ct-social-icon" style="background:rgba(0,119,181,0.12);border-color:rgba(0,119,181,0.3);color:#0077b5;">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div>
+                            <div class="ct-social-name">Telegram</div>
+                            <div class="ct-social-handle">@NagaFlix</div>
+                        </div>
+                        <i class="fa-solid fa-arrow-right ct-social-arrow"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- FAQ quick links -->
+            <div class="ct-side-card">
+                <h3 class="ct-side-title">Quick Help</h3>
+                <p class="ct-side-sub">Common questions answered instantly.</p>
+                <div class="ct-faq-list">
+                    <div class="ct-faq-item" onclick="toggleFaq(this)">
+                        <div class="ct-faq-q">
+                            How do I upgrade my plan?
+                            <i class="fa-solid fa-chevron-down ct-faq-icon"></i>
+                        </div>
+                        <div class="ct-faq-a">Click <strong>Subscriptions</strong> in the navbar after signing in. Choose Premium or VIP and scan the QR code to pay.</div>
+                    </div>
+                    <div class="ct-faq-item" onclick="toggleFaq(this)">
+                        <div class="ct-faq-q">
+                            Why is some content locked?
+                            <i class="fa-solid fa-chevron-down ct-faq-icon"></i>
+                        </div>
+                        <div class="ct-faq-a">Anime and Hollywood content requires a Premium or VIP plan. Free accounts have limited access.</div>
+                    </div>
+                    <div class="ct-faq-item" onclick="toggleFaq(this)">
+                        <div class="ct-faq-q">
+                            How do I cancel my subscription?
+                            <i class="fa-solid fa-chevron-down ct-faq-icon"></i>
+                        </div>
+                        <div class="ct-faq-a">Contact our support team via this form or email us at support@nagaflix.com to cancel anytime.</div>
+                    </div>
+                    <div class="ct-faq-item" onclick="toggleFaq(this)">
+                        <div class="ct-faq-q">
+                            Is my payment information safe?
+                            <i class="fa-solid fa-chevron-down ct-faq-icon"></i>
+                        </div>
+                        <div class="ct-faq-a">Yes. We use secure QR-based payment methods and never store your card details on our servers.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<div id="toastContainer"></div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="nf-footer">
+    <div class="nf-footer-inner">
+        <div class="nf-footer-brand">
+            <div class="nf-footer-logo-row">
+                <img src="./img/image.png" alt="Logo" class="nf-footer-logo-img">
+                <div class="nf-footer-brand-name"><span>Naga</span>Flix</div>
+            </div>
+            <p class="nf-footer-tagline">Your ultimate destination for movies, series, and anime — all in one place.</p>
+            <div class="nf-footer-socials">
+                <a href="#" class="nf-social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="nf-social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="nf-social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="nf-social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="nf-footer-cols">
+            <div>
+                <h4 class="nf-footer-col-title">Navigate</h4>
+                <a href="index.html" class="nf-footer-link">Home</a>
+                <a href="index.html#trailers" class="nf-footer-link">Movies</a>
+                <a href="about.html" class="nf-footer-link">About</a>
+                <a href="contact.html" class="nf-footer-link">Contact</a>
+            </div>
+            <div>
+                <h4 class="nf-footer-col-title">Categories</h4>
+                <a href="#" class="nf-footer-link">Action</a>
+                <a href="#" class="nf-footer-link">Adventure</a>
+                <a href="#" class="nf-footer-link">Sci-Fi</a>
+                <a href="#" class="nf-footer-link">Drama</a>
+                <a href="#" class="nf-footer-link">Anime</a>
+            </div>
+            <div>
+                <h4 class="nf-footer-col-title">Contact</h4>
+                <p class="nf-footer-link">Phnom Penh, Cambodia</p>
+                <p class="nf-footer-link">support@nagaflix.com</p>
+                <p class="nf-footer-link">+855 12 345 678</p>
+            </div>
+        </div>
+    </div>
+    <div class="nf-footer-bottom">
+        <span>© 2026 Naga Flix. All Rights Reserved.</span>
+        <span class="nf-footer-badge">v1.0.0</span>
+    </div>
+</footer>
+
+<script src="./script.js"></script>
+<script>
+/* ── Contact page specific JS ── */
+function handleContactSubmit(e) {
+    e.preventDefault();
+    const name    = document.getElementById('ctName').value.trim();
+    const email   = document.getElementById('ctEmail').value.trim();
+    const subject = document.getElementById('ctSubject').value.trim();
+    const topic   = document.getElementById('ctTopic').value;
+    const message = document.getElementById('ctMessage').value.trim();
+
+    if (!name || !email || !subject || !topic || !message) {
+        showToast('error', 'Please fill in all fields.');
+        return;
+    }
+
+    // Simulate sending
+    const btn = document.querySelector('.ct-submit-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+    setTimeout(() => {
+        showToast('success', `Thanks ${name}! We'll reply to ${email} shortly.`);
+        document.getElementById('contactForm').reset();
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+    }, 1500);
+}
+
+function toggleFaq(el) {
+    const answer = el.querySelector('.ct-faq-a');
+    const icon   = el.querySelector('.ct-faq-icon');
+    const isOpen = el.classList.contains('open');
+    // close all
+    document.querySelectorAll('.ct-faq-item').forEach(item => {
+        item.classList.remove('open');
+        item.querySelector('.ct-faq-a').style.maxHeight = '0';
+        item.querySelector('.ct-faq-icon').style.transform = 'rotate(0deg)';
+    });
+    if (!isOpen) {
+        el.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+    }
+}
+</script>
+</body>
+</html>

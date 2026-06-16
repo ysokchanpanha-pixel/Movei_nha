@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naga Flix</title>
+    <link rel="icon" type="images/x-icon" href="./img/image.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- ═══════════════ NAV ═══════════════ -->
+<nav id="mainNav" class="nf-nav sticky top-0 z-50">
+    <div class="nf-nav-inner">
+
+        <!-- Logo -->
+        <a href="#top">
+            <div class="nf-logo">
+            <img src="./img/image.png" alt="Logo" class="nf-logo-img">
+            <div class="nf-logo-text">
+                <div>
+                    <span class="nf-logo-naga">Naga</span><span class="nf-logo-flix">Flix</span>
+                </div>
+                <span class="nf-logo-sub">Stream · Discover</span>
+            </div>
+        </div>
+        </a>
+
+        <!-- Center nav links (desktop only) -->
+        <div class="nf-nav-links" id="navLinks">
+            <a href="#" class="nf-nav-link active">Home</a>
+            <a href="about.html" class="nf-nav-link ">About</a>
+            <a href="#" class="nf-nav-link">Movies</a>
+            <a href="#" class="nf-nav-link" onclick="openSubModal()">Subscriptions</a>
+        </div>
+
+        <!-- Right controls -->
+        <div class="nf-nav-right">
+
+            <!-- Search -->
+            <div class="nf-search-wrap" id="desktopSearchWrap">
+                <i class="fa-solid fa-magnifying-glass nf-search-icon"></i>
+                <input id="searchInput" type="text" placeholder="Search movies..."
+                    class="nf-search-input" autocomplete="off">
+                <div id="showSearch" class="nf-dropdown hidden"></div>
+            </div>
+
+            <!-- Day/Night toggle -->
+            <button id="themeBtn" onclick="toggleTheme()" class="nf-theme-btn">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+                <span id="themeLabel">Day</span>
+            </button>
+
+            <!-- Auth (Sign In / profile) -->
+            <!-- Plan badge (shown after login) -->
+            <div id="navPlanBadge" class="hidden"></div>
+
+            <!-- Auth (Sign In / profile) -->
+            <div id="navAuthSection">
+                <button onclick="openAuthModal()" class="nf-signin-btn">Sign In</button>
+            </div>
+
+            <!-- Hamburger (mobile) -->
+            <button onclick="toggleMobileMenu()" class="nf-hamburger" aria-label="Toggle menu">
+                <i id="menuIcon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden nf-mobile-menu">
+        <div class="nf-mobile-inner">
+
+            <!-- Mobile search -->
+            <div class="nf-search-wrap" style="width:100%;">
+                <i class="fa-solid fa-magnifying-glass nf-search-icon"></i>
+                <input id="mobileSearchInput" type="text" placeholder="Search movies..."
+                    class="nf-search-input" style="width:100%;" autocomplete="off">
+                <div id="showSearchMobile" class="nf-dropdown hidden"></div>
+            </div>
+
+            <a href="#" class="nf-mobile-link">Home</a>
+            <a href="about.html" class="nf-mobile-link">About</a>
+            <a href="#trailers" class="nf-nav-link" onclick="filterCategory('All')">Movies</a>
+            <a href="#" class="nf-mobile-link" onclick="openSubModal(); toggleMobileMenu()">Subscriptions</a>
+
+            <button onclick="toggleTheme()" class="nf-theme-btn" style="width:100%;justify-content:center;">
+                <i id="themeIconMobile" class="fa-solid fa-moon"></i>
+                <span id="themeLabelMobile">Switch to Day Mode</span>
+            </button>
+
+            <div id="mobileNavAuthSection">
+                <button onclick="openAuthModal(); toggleMobileMenu()" class="nf-signin-btn"
+                    style="width:100%;justify-content:center;">
+                    Sign In
+                </button>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+    <!-- ═══════════════ AUTH MODAL ═══════════════ -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeAuthModal()"></div>
+
+        <div class="relative modal-box rounded-2xl w-full max-w-md p-6 sm:p-8 shadow-2xl">
+
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 modal-close transition text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex border-b modal-tab-border mb-6 text-center text-sm font-semibold">
+                <button id="loginTabBtn" onclick="switchTab('login')"
+                    class="flex-1 pb-3 text-amber-400 border-b-2 border-amber-400 transition">Log In</button>
+                <button id="signupTabBtn" onclick="switchTab('signup')"
+                    class="flex-1 pb-3 modal-tab-inactive transition">Sign Up</button>
+            </div>
+
+            <!-- Login form -->
+            <form id="loginForm" onsubmit="handleAuthSubmit(event,'login')" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Email
+                        Address</label>
+                    <input type="email" required placeholder="name@example.com"
+                        class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+                </div>
+                <div>
+                    <label
+                        class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Password</label>
+                    <input type="password" required placeholder="••••••••"
+                        class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+                </div>
+                <button type="submit"
+                    class="w-full bg-amber-400 text-black py-3 rounded-xl font-bold hover:bg-amber-300 transition mt-2">
+                    Sign In to Account
+                </button>
+            </form>
+
+            <!-- Signup form -->
+            <form id="signupForm" onsubmit="handleAuthSubmit(event,'signup')" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Full
+                        Name</label>
+                    <input type="text" required placeholder="John Doe"
+                        class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Email
+                        Address</label>
+                    <input type="email" required placeholder="name@example.com"
+                        class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider modal-label mb-2">Create
+                        Password</label>
+                    <input type="password" required placeholder="Minimum 6 characters"
+                        class="modal-input w-full rounded-xl p-3 text-sm outline-none transition">
+                </div>
+                <button type="submit"
+                    class="w-full bg-amber-400 text-black py-3 rounded-xl font-bold hover:bg-amber-300 transition mt-2">
+                    Create Free Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ═══════════════ TRAILERS SECTION ═══════════════ -->
+    <section id="trailers" class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h2 class="logo-font text-2xl sm:text-3xl tracking-tight mb-5 section-title">
+            <span class="text-amber-400">Latest</span> Trailers
+        </h2>
+
+        <!-- Hero trailer card -->
+        <div id="trailerCard" class="rounded-2xl overflow-hidden border trailer-card-bg">
+            <div class="relative h-72 sm:h-96 lg:h-[500px] overflow-hidden">
+                <img id="trailerImg" src="" alt="" class="w-full h-full object-cover transition-opacity duration-500">
+                <div id="trailerScrim" class="absolute inset-0 trailer-scrim"></div>
+                <div class="absolute inset-0 flex flex-col justify-end p-6 sm:p-10">
+                    <span id="trailerTag"
+                        class="inline-block bg-amber-400 text-black text-xs font-bold px-2 py-0.5 rounded-md tracking-widest mb-3 w-fit">
+                    </span>
+                    <h3 id="trailerTitle" class="logo-font text-3xl sm:text-4xl mb-2 leading-tight section-title"></h3>
+                    <p id="trailerGenre" class="text-sm mb-4 section-subtitle"></p>
+                    <div class="flex items-center gap-4 text-xs mb-5 section-meta">
+                        <span class="flex items-center gap-1">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="trailerYear"></span>
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="trailerDur"></span>
+                        </span>
+                        <span id="trailerRating" class="rating-badge px-2 py-0.5 rounded text-xs"></span>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="openWatchModal(
+                        trailerData[trailerIndex].title,
+                        trailerData[trailerIndex].year,
+                        trailerData[trailerIndex].dur,
+                        trailerData[trailerIndex].rating,
+                        trailerData[trailerIndex].cat,
+                        trailerData[trailerIndex].youtubeId,
+                        trailerData[trailerIndex].desc)"
+                            class="flex items-center gap-2 bg-amber-400 text-black px-5 py-2.5 rounded-xl text-sm font-bold hover:bg-amber-300 transition active:scale-95">
+                            <i class="fa-solid fa-play"></i> Watch Trailer
+                        </button>
+                        <button
+                            class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition active:scale-95 trailer-more-btn">
+                            <i class="fa-solid fa-circle-info"></i> More Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="trailer-prog-bg" style="height:3px">
+                <div id="trailerProgress" style="height:3px;width:0%;background:#facc15;transition:width 0.08s linear;">
+                </div>
+            </div>
+            <div id="trailerDots" class="flex items-center justify-center gap-2 py-3 trailer-dots-bg"></div>
+        </div>
+
+        <!-- Category filter buttons -->
+        <div class="cat-filter-row">
+            <button class="cat-btn active" onclick="filterCategory('All')">All</button>
+            <button class="cat-btn" onclick="filterCategory('TVSeries')">TV Series</button>
+            <button class="cat-btn" onclick="filterCategory('Movie')">Movie</button>
+            <button class="cat-btn" onclick="filterCategory('Anime')">Anime</button>
+            <button class="cat-btn" onclick="filterCategory('Hollywood')">Hollywood</button>
+            <button class="cat-btn" onclick="filterCategory('Upcoming')">Upcoming</button>
+        </div>
+
+        <!-- Content cards grid -->
+        <div id="contentGrid" class="content-grid"></div>
+
+        <!-- Continue Watching -->
+        <section id="continueSection" class="py-8">
+            <h2 class="logo-font, logo-font text-2xl sm:text-3xl tracking-tight mb-12 mb-5 section-title">
+                <span class="text-amber-400">▶ Continue</span> Watching
+            </h2>
+
+            <div id="continueContainer" class="content-grid"></div>
+        </section>
+        <!-- MY LIST -->
+        <section id="myListSection" class="py-8">
+            <h2 class="logo-font text-2xl sm:text-3xl tracking-tight mb-12 mb-5 section-title"><span
+                    class="text-amber-400">My</span> List
+                <span class="text-red-300">❤</span>
+            </h2>
+
+            <div id="myListGrid" class="content-grid"></div>
+        </section>
+
+        <!-- Upcoming Movies Section -->
+        <div class="upcoming-movies-section">
+            <h2 class="logo-font text-2xl sm:text-3xl tracking-tight mt-12 mb-5 section-title">
+                <span class="text-amber-400 "> Upcoming</span> Movies
+            </h2>
+            <div class="content-grid" id="upcomingMoviesGrid"></div>
+        </div>
+
+
+        <div id="toastContainer"></div>
+
+
+        <!-- ═══════════════ WATCH TRAILER MODAL ═══════════════ -->
+        <div id="watchModal" onclick="handleWatchModalBackdrop(event)">
+            <div class="watch-modal-box" id="watchModalBox">
+
+                <div class="watch-modal-header">
+                    <div class="watch-modal-header-left">
+                        <h3 class="watch-modal-title" id="watchModalTitle">—</h3>
+                        <div class="watch-modal-meta">
+                            <span><i class="fa-regular fa-calendar"></i> <span id="watchModalYear">—</span></span>
+                            <span><i class="fa-regular fa-clock"></i> <span id="watchModalDur">—</span></span>
+                            <span id="watchModalRating" class="rating-badge px-2 py-0.5 rounded text-xs"
+                                style="padding:2px 8px;border-radius:5px;">—</span>
+                            <span id="watchModalBadge" class="content-type-badge"></span>
+                        </div>
+                    </div>
+                    <button class="watch-modal-close" onclick="closeWatchModal()">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="watch-video-wrap">
+                    <iframe id="watchIframe" src=""
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="watch-modal-body">
+                    <p class="watch-modal-desc" id="watchModalDesc">—</p>
+
+                    <!-- Like + Stars -->
+                    <div class="watch-rating-row">
+                        <button class="watch-like-btn" id="watchLikeBtn" onclick="toggleLike()">
+                            <i class="fa-regular fa-heart"></i>
+                            <span id="watchLikeCount">0</span>
+                        </button>
+
+                        <div class="star-row" id="starRow">
+                            <button class="star-btn" data-star="1" onclick="rateStar(1)">★</button>
+                            <button class="star-btn" data-star="2" onclick="rateStar(2)">★</button>
+                            <button class="star-btn" data-star="3" onclick="rateStar(3)">★</button>
+                            <button class="star-btn" data-star="4" onclick="rateStar(4)">★</button>
+                            <button class="star-btn" data-star="5" onclick="rateStar(5)">★</button>
+                        </div>
+                        <span class="watch-rating-count" id="watchRatingCount">No rating yet</span>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="watch-comments-section">
+                        <div class="watch-comments-title">
+                            <i class="fa-regular fa-comment"></i>
+                            Comments &nbsp;<span id="watchCommentCount"
+                                style="color:var(--text-muted);font-weight:400;">0</span>
+                        </div>
+                        <div class="comment-input-row">
+                            <input type="text" id="commentInput" class="comment-input" placeholder="Write a comment..."
+                                maxlength="200" onkeydown="if(event.key==='Enter') submitComment()">
+                            <button class="comment-send-btn" onclick="submitComment()">
+                                <i class="fa-solid fa-paper-plane"></i> Post
+                            </button>
+                        </div>
+                        <div class="comments-list" id="commentsList"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ═══════════════ FOOTER ═══════════════ -->
+    <footer class="nf-footer">
+        <div class="nf-footer-inner">
+
+            <!-- Brand block -->
+            <div class="nf-footer-brand">
+                <div class="nf-footer-logo-row">
+                    <img src="./img/image.png" alt="Logo" class="nf-footer-logo-img">
+                    <div>
+                        <div class="nf-footer-brand-name">
+                            <span>Naga</span>Flix
+                        </div>
+                    </div>
+                </div>
+                <p class="nf-footer-tagline">
+                    Your ultimate destination for movies, series, and anime — all in one place.
+                </p>
+                <div class="nf-footer-socials">
+                    <a href="#" class="nf-social-icon" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="nf-social-icon" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="nf-social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="nf-social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- 3 grouped columns -->
+            <div class="nf-footer-cols">
+                <div>
+                    <h4 class="nf-footer-col-title">Navigate</h4>
+                    <a href="#top" class="nf-footer-link">Home</a>
+                    <a href="#trailers" class="nf-footer-link">Movies</a>
+                    <a href="#" onclick="openSubModal()" class="nf-footer-link">Subscriptions</a>
+                    <a href="contact.html" class="nf-footer-link">Contact</a>
+                </div>
+
+                <div>
+                    <h4 class="nf-footer-col-title">Categories</h4>
+                    <a href="#" class="nf-footer-link">Action</a>
+                    <a href="#" class="nf-footer-link">Adventure</a>
+                    <a href="#" class="nf-footer-link">Sci-Fi</a>
+                    <a href="#" class="nf-footer-link">Drama</a>
+                    <a href="#" class="nf-footer-link">Anime</a>
+                </div>
+
+                <div>
+                    <h4 class="nf-footer-col-title">Partners</h4>
+                    <div id="partnerContainer" class="nf-partner-logos"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Bottom bar -->
+        <div class="nf-footer-bottom">
+            <span>© 2026 Naga Flix. All Rights Reserved.</span>
+            <span class="nf-footer-badge">v1.0.0</span>
+        </div>
+    </footer>
+
+    <!-- ═══════════════ SUBSCRIPTION MODAL ═══════════════ -->
+    <div id="subModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4  ">
+
+        <!-- background -->
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeSubModal()"></div>
+
+        <!-- box -->
+        <div class="relative w-full max-w-5xl p-6 rounded-2xl bg-[#141414] shadow-2xl">
+
+            <!-- close button -->
+            <button onclick="closeSubModal()" class="absolute top-4 right-4 text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h2 class="text-2xl font-bold text-white text-center mb-6">
+                Upgrade Your Experience
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 object-fit-cover">
+
+                <!-- FREE -->
+                <div class="bg-[#222] p-6 rounded-xl text-white text-center">
+                    <h3 class="text-xl font-bold">Free</h3>
+                    <p class="text-sm text-gray-400 mb-1">Basic access</p>
+
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li>✔ Movies (limited)</li>
+                        <li>✔ Ads supported</li>
+                        <li>✖ Anime locked</li>
+                    </ul>
+                    <button class="w-full py-2 bg-gray-600 rounded-lg" onclick="setPlan('free')">
+                        Current Plan
+                    </button>
+
+
+                </div>
+
+                <!-- PREMIUM -->
+                <div class="bg-yellow-400 text-black p-6 rounded-xl text-center scale-105">
+                    <h3 class="text-xl font-bold">Premium</h3>
+                    <p class="text-sm font-bold mb-1">$4.99 /per month</p>
+
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li>✔ All Movies</li>
+                        <li>✔ Anime access</li>
+                        <li>✔ No ads</li>
+                    </ul>
+
+                    <button class="w-full py-2 bg-black text-white rounded-lg" onclick="openPayment('premium')">
+                        Upgrade to Premium
+                    </button>
+
+                </div>
+
+                <!-- VIP -->
+                <div class="bg-purple-500 text-white p-6 rounded-xl text-center">
+                    <h3 class="text-xl font-bold mb-1">VIP</h3>
+                    <p class="text-sm font-bold">$9.99 /per month</p>
+
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li>✔ Everything unlocked</li>
+                        <li>✔ Early releases</li>
+                        <li>✔ Priority features</li>
+                    </ul>
+
+                    <button class="w-full py-2 bg-black text-white rounded-lg" onclick="openPayment('vip')">
+                        Upgrade to Premium
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- for payment -->
+    </div>
+    <!-- End Subscription Modal -->
+
+    <!-- PAYMENT MODAL HERE -->
+    <div id="paymentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+
+        <div class="absolute inset-0 bg-black/80" onclick="closePayment()"></div>
+
+        <div class="relative bg-[#141414] p-6 rounded-2xl w-full max-w-md">
+
+            <h2 class="text-2xl font-bold text-white mb-4">
+                Choose Payment Method
+            </h2>
+
+            <p class="text-gray-400 mb-4">
+                Selected Plan:
+                <span id="selectedPlan" class="text-yellow-400 font-bold"></span>
+            </p>
+
+            <p class="text-gray-400 mb-4">
+                Price:
+                <span id="selectedPrice" class="text-green-400 font-bold"></span>
+            </p>
+
+            <div class="mt-6 text-center">
+
+                <img src="./img/qr.jpg" alt="QR Code" class="mx-auto w-48 rounded-lg">
+
+            </div>
+
+            <button onclick="confirmPayment()" class="w-full mt-6 py-3 bg-yellow-400 text-black rounded-xl font-bold">
+                Confirm Payment
+            </button>
+
+        </div>
+
+    </div>
+    <script src="./script.js"></script>
+</body>
+
+</html>
